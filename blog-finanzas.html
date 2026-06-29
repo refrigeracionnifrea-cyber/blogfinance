@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog profesional de finanzas personales, inversiones, negocios y educación financiera. Aprende a invertir, ahorrar y crear riqueza.">
+    <meta name="keywords" content="finanzas personales, inversiones, cómo invertir, negocios, dinero, educación financiera">
+    <meta name="author" content="Blog Finanzas Pro">
+    <title>Blog Finanzas Pro - Educación Financiera y Inversiones</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e3a8a;
+            --accent: #fbbf24;
+            --accent-light: #fcd34d;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 20px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ARTICLE CARD */
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .article-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .article-body {
+            padding: 24px;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .article-category {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .article-excerpt {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: var(--accent);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-list li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-list a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .sidebar-list a:hover {
+            color: var(--accent);
+        }
+
+        /* ANUNCIOS */
+        .ad-space {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: #888;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin: 2rem 0;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--primary);
+        }
+
+        .article-full {
+            line-height: 1.8;
+        }
+
+        .article-full h2 {
+            color: var(--primary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.6rem;
+        }
+
+        .article-full p {
+            margin-bottom: 1.2rem;
+        }
+
+        .article-full h3 {
+            color: var(--primary-light);
+            margin: 1.5rem 0 0.8rem 0;
+            font-size: 1.2rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 20px 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 2rem 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <span class="logo-icon">💰</span>
+                <span>Finanzas Pro</span>
+            </div>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#articulos">Artículos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Domina tu Dinero, Construye tu Riqueza</h1>
+        <p>Aprende finanzas personales, inversiones inteligentes y estrategias de negocio de los expertos. Todo lo que necesitas para crear libertad financiera.</p>
+        <button class="btn" onclick="document.getElementById('articulos').scrollIntoView({behavior: 'smooth'})">Explorar Artículos</button>
+    </section>
+
+    <!-- ANUNCIO SUPERIOR -->
+    <div class="ad-space" style="background: white; border: none; min-height: 100px;">
+        <!-- Google AdSense - AQUÍ VA TU CÓDIGO -->
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <div class="articles-grid" id="articulos">
+            <!-- ARTÍCULO 1 -->
+            <div class="article-card" onclick="openArticle(1)">
+                <div class="article-image">📈</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Inversiones</span>
+                        <span>28 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Cómo Empezar a Invertir con Solo $100</h3>
+                    <p class="article-excerpt">Descubre 5 formas comprobadas de comenzar tu cartera de inversiones incluso con presupuestos muy limitados. Sin intermediarios, sin complicaciones.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 2 -->
+            <div class="article-card" onclick="openArticle(2)">
+                <div class="article-image">💼</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Negocios</span>
+                        <span>27 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">5 Hábitos de Millonarios que Debes Copiar Hoy</h3>
+                    <p class="article-excerpt">Los empresarios exitosos tienen algo en común. Estos 5 hábitos diarios son la razón por la que acumulan fortunas mientras otros apenas sobreviven.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 3 -->
+            <div class="article-card" onclick="openArticle(3)">
+                <div class="article-image">💳</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Finanzas Personales</span>
+                        <span>26 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Elimina Deudas en 6 Meses con Este Sistema</h3>
+                    <p class="article-excerpt">Un método matemático probado para reducir deudas rápidamente. Personas han pagado hipotecas de 20 años en solo 6-8 años con este sistema.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 4 -->
+            <div class="article-card" onclick="openArticle(4)">
+                <div class="article-image">🏠</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Inversiones</span>
+                        <span>25 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Inversión en Bienes Raíces: Guía del Principiante</h3>
+                    <p class="article-excerpt">Por qué los ricos invierten en propiedades. Cómo identificar buenas oportunidades, financiamiento y estrategias de retorno garantizado.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 5 -->
+            <div class="article-card" onclick="openArticle(5)">
+                <div class="article-image">💰</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Finanzas Personales</span>
+                        <span>24 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Presupuesto Familiar: Plan Anual Paso a Paso</h3>
+                    <p class="article-excerpt">Cómo crear un presupuesto que FUNCIONE. Plantillas, ejemplos reales y técnicas para controlar gastos y alcanzar metas financieras.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 6 -->
+            <div class="article-card" onclick="openArticle(6)">
+                <div class="article-image">📊</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Inversiones</span>
+                        <span>23 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Bolsa de Valores: Gana Dinero Comprando Acciones</h3>
+                    <p class="article-excerpt">No necesitas ser genio para invertir en bolsa. Aprende los fundamentos, cómo abrir una cuenta y seleccionar acciones ganadoras.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 7 -->
+            <div class="article-card" onclick="openArticle(7)">
+                <div class="article-image">🎓</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Educación</span>
+                        <span>22 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Libertad Financiera: La Realidad Detrás del Mito</h3>
+                    <p class="article-excerpt">¿Qué es la libertad financiera realmente? Números exactos, tiempo requerido y acciones concretas para lograrlo en 5-10 años.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 8 -->
+            <div class="article-card" onclick="openArticle(8)">
+                <div class="article-image">🚀</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Negocios</span>
+                        <span>21 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Emprendimiento Digital: Crea tu Primer Negocio Online</h3>
+                    <p class="article-excerpt">Paso a paso para lanzar un negocio digital rentable. Ideas comprobadas, plataformas gratuitas y cómo hacer tu primer $1000.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 9 -->
+            <div class="article-card" onclick="openArticle(9)">
+                <div class="article-image">🪙</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Criptomonedas</span>
+                        <span>20 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Bitcoin y Criptomonedas: Guía para Principiantes</h3>
+                    <p class="article-excerpt">¿Qué es Bitcoin? ¿Cómo invertir en criptomonedas de forma segura? Riesgos, oportunidades y cómo empezar con $10 o menos.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 10 -->
+            <div class="article-card" onclick="openArticle(10)">
+                <div class="article-image">📱</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Aplicaciones</span>
+                        <span>19 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">10 Apps para Gestionar Dinero y Ahorrar Automáticamente</h3>
+                    <p class="article-excerpt">Las mejores aplicaciones de 2024 para controlar tu dinero, invertir y ahorrar. Muchas son completamente gratis y funcionan de maravilla.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 11 -->
+            <div class="article-card" onclick="openArticle(11)">
+                <div class="article-image">🎯</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Finanzas Personales</span>
+                        <span>18 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Ahorro Automático: Ahorra Sin Esfuerzo Cada Mes</h3>
+                    <p class="article-excerpt">El secreto está en automatizar. Descubre cómo configurar transferencias automáticas que conviertan $100/mes en $50,000 en 10 años.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 12 -->
+            <div class="article-card" onclick="openArticle(12)">
+                <div class="article-image">💡</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Negocios</span>
+                        <span>17 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Ideas de Negocio Rentables con Poco Capital</h3>
+                    <p class="article-excerpt">20 negocios que puedes comenzar con menos de $500. Algunos generan ingresos desde el primer mes. Elige tu favorito.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 13 -->
+            <div class="article-card" onclick="openArticle(13)">
+                <div class="article-image">📚</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Educación</span>
+                        <span>16 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Los 10 Mejores Libros sobre Dinero e Inversión</h3>
+                    <p class="article-excerpt">Libros que han generado millonarios. Resumen de los más importantes y por qué todo el mundo debería leerlos al menos una vez.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 14 -->
+            <div class="article-card" onclick="openArticle(14)">
+                <div class="article-image">🛡️</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Seguros</span>
+                        <span>15 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Seguros Inteligentes: Protege tu Patrimonio</h3>
+                    <p class="article-excerpt">Qué seguros realmente necesitas y cuáles son una pérdida de dinero. Cálculos exactos de cuánta cobertura es suficiente.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- ARTÍCULO 15 -->
+            <div class="article-card" onclick="openArticle(15)">
+                <div class="article-image">🌟</div>
+                <div class="article-body">
+                    <div class="article-meta">
+                        <span class="article-category">Inversiones</span>
+                        <span>14 Jun 2024</span>
+                    </div>
+                    <h3 class="article-title">Cartera de Inversión Equilibrada: Tu Modelo de 2024</h3>
+                    <p class="article-excerpt">Cómo diversificar inversiones según tu edad y riesgo. Modelos probados que generan 7-12% de retorno anual sin estrés.</p>
+                    <a href="#" class="read-more" onclick="return false">Leer más →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANUNCIO CENTRAL -->
+    <div class="ad-space">
+        <!-- Google AdSense - AQUÍ VA TU CÓDIGO -->
+    </div>
+
+    <!-- SIDEBAR LATERAL -->
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; max-width: 100%;">
+            <div></div>
+            <div>
+                <div class="sidebar">
+                    <h3 class="sidebar-title">Categorías</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="#">Finanzas Personales</a></li>
+                        <li><a href="#">Inversiones</a></li>
+                        <li><a href="#">Negocios</a></li>
+                        <li><a href="#">Educación</a></li>
+                        <li><a href="#">Criptomonedas</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar">
+                    <h3 class="sidebar-title">Más Leídos</h3>
+                    <ul class="sidebar-list">
+                        <li><a href="#">Cómo Invertir con $100</a></li>
+                        <li><a href="#">Hábitos de Millonarios</a></li>
+                        <li><a href="#">Elimina Deudas en 6M</a></li>
+                    </ul>
+                </div>
+
+                <div class="ad-space">
+                    <!-- Google AdSense 300x250 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Sobre Nosotros</h3>
+                    <p>Blog Finanzas Pro es tu guía completa para educación financiera, inversiones inteligentes y construcción de riqueza.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Útiles</h3>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="#">Finanzas</a></li>
+                        <li><a href="#">Inversiones</a></li>
+                        <li><a href="#">Negocios</a></li>
+                        <li><a href="#">Educación</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Blog Finanzas Pro. Todos los derechos reservados.</p>
+                <p>Descargo: Este sitio proporciona información educativa. No es asesoramiento financiero profesional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeArticle()">&times;</span>
+            <div id="articleContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const articles = {
+            1: {
+                title: "Cómo Empezar a Invertir con Solo $100",
+                content: `
+                    <h1>${articles[1]?.title}</h1>
+                    <p><strong>Introducción:</strong> Muchas personas creen que necesitan miles de dólares para invertir. La verdad es que puedes comenzar con $100 o incluso menos. En este artículo, te mostraré exactamente cómo hacerlo.</p>
+                    
+                    <h2>1. Las Mejores Aplicaciones para Micro-Inversiones</h2>
+                    <p>Existen aplicaciones que permiten invertir desde $1. Robinhood, Fidelity y otros brokers modernos han democratizado la inversión. Puedes comprar fracciones de acciones de empresas como Apple, Google o Microsoft sin necesidad de tener miles de dólares.</p>
+                    <p><strong>Ventaja:</strong> Comisiones cero, acceso a miles de acciones, inicio inmediato.</p>
+                    
+                    <h2>2. Fondos Indexados de Bajo Costo</h2>
+                    <p>Los ETFs (Exchange Traded Funds) son excelentes para principiantes. Un fondo indexado te permite invertir en cientos de empresas con una sola compra. El más popular es el SPY o VOO, que replica el índice S&P 500.</p>
+                    <p><strong>Retorno histórico:</strong> 10% anual en promedio durante los últimos 50 años.</p>
+                    
+                    <h2>3. Cuentas de Ahorro de Alto Rendimiento</h2>
+                    <p>Mientras juntas dinero para invertir en bolsa, guárdalo en una cuenta de ahorro de alto rendimiento. Actualmente ofrecen 4-5% anual. Es seguro y obtienes retornos decentes.</p>
+                    
+                    <h2>4. Automatizar es la Clave</h2>
+                    <p>Configura una transferencia automática de $10-20 cada semana hacia tu cuenta de inversión. Con el tiempo, esto se convierte en miles. El interés compuesto es tu mejor amigo.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>No necesitas esperar a tener dinero "perfecto" para empezar. Comienza hoy con lo que tengas. Los pequeños pasos hoy se convierten en grandes resultados mañana.</p>
+                `
+            },
+            2: {
+                title: "5 Hábitos de Millonarios que Debes Copiar Hoy",
+                content: `
+                    <h1>${articles[2]?.title}</h1>
+                    <p><strong>Introducción:</strong> ¿Qué diferencia a los millonarios de los demás? No es suerte ni herencia. Son hábitos diarios que practican con consistencia.</p>
+                    
+                    <h2>1. Se Despiertan Temprano</h2>
+                    <p>90% de los millonarios se despiertan antes de las 6 AM. Esta hora extra les permite ejercitarse, leer, planificar y prepararse mentalmente para el día sin interrupciones.</p>
+                    
+                    <h2>2. Leen Constantemente</h2>
+                    <p>Bill Gates lee 50 libros al año. Warren Buffett dedica 5-6 horas diarias a leer. La lectura expande perspectivas y genera nuevas ideas de negocio.</p>
+                    
+                    <h2>3. Establecen Metas Claras</h2>
+                    <p>No trabajan al azar. Tienen objetivos SMART (Específicos, Medibles, Alcanzables, Relevantes, con plazo). Estos se revisan diariamente.</p>
+                    
+                    <h2>4. Invierten en Su Educación</h2>
+                    <p>Continúan aprendiendo toda la vida. Cursos, mentores, conferencias. El conocimiento es la inversión con mayor retorno.</p>
+                    
+                    <h2>5. Ahorran e Invierten Primero</h2>
+                    <p>Tienen la regla del 50/30/20: 50% necesidades, 30% deseos, 20% ahorro/inversión. El dinero que invierten genera dinero.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>No necesitas ser genio para ser millonario. Necesitas consistencia en estos 5 hábitos durante 5-10 años.</p>
+                `
+            },
+            3: {
+                title: "Elimina Deudas en 6 Meses con Este Sistema",
+                content: `
+                    <h1>${articles[3]?.title}</h1>
+                    <p>Existe un sistema matemático que ha ayudado a miles de personas a eliminar deudas rápidamente. Te lo enseño paso a paso.</p>
+                    
+                    <h2>El Método Avalancha (El Más Rápido)</h2>
+                    <p>Ordena tus deudas por tasa de interés (mayor a menor). Paga el mínimo en todas excepto la de mayor interés. Todo dinero extra va a esa deuda.</p>
+                    <p><strong>Por qué funciona:</strong> Ahorras más en intereses. La matemática lo demuestra.</p>
+                    
+                    <h2>El Método Bola de Nieve (El Más Motivante)</h2>
+                    <p>Ordena por cantidad (menor a mayor). Paga la más pequeña completamente. Luego usa ese dinero en la siguiente.</p>
+                    <p><strong>Por qué funciona:</strong> Ganas victorias rápidas que te motivan a continuar.</p>
+                    
+                    <h2>Negocia con Tus Acreedores</h2>
+                    <p>Llama a tus acreedores y negocia. Muchos están dispuestos a reducir tasas si demuestras que quieres pagar.</p>
+                    
+                    <h2>Consolidación de Deudas</h2>
+                    <p>Si tienes múltiples deudas de alto interés, consolidalas en una sola con tasa más baja. Simplifica y reduce intereses.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Con disciplina, puedes eliminar deudas en 6-12 meses en lugar de años. La clave es acción.</p>
+                `
+            },
+            4: {
+                title: "Inversión en Bienes Raíces: Guía del Principiante",
+                content: `
+                    <h1>${articles[4]?.title}</h1>
+                    <p>Los bienes raíces han enriquecido a más millonarios que cualquier otra inversión. Aquí está cómo comenzar.</p>
+                    
+                    <h2>Por Qué Invertir en Bienes Raíces</h2>
+                    <p><strong>Apalancamiento:</strong> Controlas un activo de $200,000 con solo $40,000 (20% enganche).</p>
+                    <p><strong>Flujo de efectivo:</strong> Los inquilinos pagan tu hipoteca cada mes.</p>
+                    <p><strong>Apreciación:</strong> Las propiedades generalmente aumentan 3-4% anual.</p>
+                    <p><strong>Beneficios fiscales:</strong> Intereses de hipoteca, mantenimiento e impuestos son deducibles.</p>
+                    
+                    <h2>Tipos de Inversión Inmobiliaria</h2>
+                    <p><strong>Compra y Alquiler:</strong> Compra una propiedad y alquílala. Generador de ingresos pasivos.</p>
+                    <p><strong>Compra y Venta (Flipping):</strong> Compra barato, repara y vende caro. Ganancia rápida pero requiere trabajo.</p>
+                    <p><strong>REITs:</strong> Fondos de inversión en bienes raíces. Más líquido y menos capital inicial.</p>
+                    
+                    <h2>Cómo Comenzar</h2>
+                    <p>1. Ahorra 20% para enganche. 2. Aprueba hipoteca. 3. Encuentra propiedad con potencial. 4. Alquila. 5. Deja que el dinero trabaje.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Los bienes raíces son la inversión más confiable para construir riqueza a largo plazo.</p>
+                `
+            },
+            5: {
+                title: "Presupuesto Familiar: Plan Anual Paso a Paso",
+                content: `
+                    <h1>${articles[5]?.title}</h1>
+                    <p>Un presupuesto no es una restricción. Es una herramienta para dirigir tu dinero hacia lo que realmente importa.</p>
+                    
+                    <h2>Paso 1: Calcula Tus Ingresos</h2>
+                    <p>Suma TODOS los ingresos mensuales: sueldos, freelance, ingresos pasivos. Sé conservador. Usa promedios del último año.</p>
+                    
+                    <h2>Paso 2: Categoriza Gastos</h2>
+                    <p><strong>Necesidades:</strong> Vivienda, alimentos, transporte, utilidades, seguros.</p>
+                    <p><strong>Deseos:</strong> Entretenimiento, restaurantes, compras no esenciales.</p>
+                    <p><strong>Ahorros/Inversiones:</strong> Fondo de emergencia, jubilación, inversiones.</p>
+                    
+                    <h2>Paso 3: Aplica la Regla 50/30/20</h2>
+                    <p>50% a necesidades, 30% a deseos, 20% a ahorros. Ajusta según tu realidad.</p>
+                    
+                    <h2>Paso 4: Identifica Áreas de Ahorro</h2>
+                    <p>Revisa suscripciones no usadas, servicios duplicados, gastos de conveniencia. Pequeños recortes suman.</p>
+                    
+                    <h2>Paso 5: Revisa Mensualmente</h2>
+                    <p>Cada mes, revisa con tu familia. ¿Gastaste más de lo planeado en alguna categoría? ¿Qué funcionó bien?</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Un presupuesto es la base de la estabilidad financiera. Sin él, los gastos controlan tu vida.</p>
+                `
+            },
+            6: {
+                title: "Bolsa de Valores: Gana Dinero Comprando Acciones",
+                content: `
+                    <h1>${articles[6]?.title}</h1>
+                    <p>La bolsa de valores no es para millonarios. Es para cualquiera que quiera hacer crecer su dinero.</p>
+                    
+                    <h2>¿Qué es una Acción?</h2>
+                    <p>Una acción es una parte pequeña de una empresa. Cuando compras acciones de Apple, eres dueño (en pequeña parte) de Apple.</p>
+                    
+                    <h2>Cómo Ganar Dinero con Acciones</h2>
+                    <p><strong>Método 1 - Dividendos:</strong> Algunas empresas pagan dinero a los accionistas regularmente. Ingresos pasivos.</p>
+                    <p><strong>Método 2 - Apreciación:</strong> Compras a $100, sube a $150. Vendes y ganas $50.</p>
+                    <p><strong>Método 3 - Combinación:</strong> Compras acciones que pagan dividendos AND suben de precio. Lo mejor de ambos mundos.</p>
+                    
+                    <h2>Riesgos</h2>
+                    <p>La bolsa sube y baja. A corto plazo es volátil. A largo plazo (10+ años) es predecible. Invierte dinero que no necesites en los próximos 10 años.</p>
+                    
+                    <h2>Cómo Empezar</h2>
+                    <p>1. Abre cuenta en un broker (Robinhood, Fidelity, etc). 2. Deposita dinero. 3. Compra acciones. 4. Espera.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>La bolsa es donde los ricos hacen que su dinero trabaje. Es accesible para todos.</p>
+                `
+            },
+            7: {
+                title: "Libertad Financiera: La Realidad Detrás del Mito",
+                content: `
+                    <h1>${articles[7]?.title}</h1>
+                    <p>Libertad financiera no significa no trabajar. Significa tener opciones.</p>
+                    
+                    <h2>Definición Real</h2>
+                    <p>Libertad financiera = Tus inversiones te generan más dinero del que gastas mensualmente.</p>
+                    <p><strong>Ejemplo:</strong> Gastas $3,000/mes. Tus inversiones generan $3,500/mes. Eres financieramente libre.</p>
+                    
+                    <h2>¿Cuánto Dinero Necesitas?</h2>
+                    <p>Usa la regla del 25x: Multiplica tus gastos anuales por 25.</p>
+                    <p><strong>Ejemplo:</strong> Gastas $36,000/año. Necesitas $900,000 invertidos. Si generan 4% anual = $36,000 de ingresos.</p>
+                    
+                    <h2>¿Cuánto Tiempo Toma?</h2>
+                    <p>Si ahorras 50% de tu ingreso e inviertes en bolsa (10% retorno): 15-20 años.</p>
+                    <p>Si ahorras 30%: 25-30 años.</p>
+                    <p>Si ahorras 10%: 40+ años.</p>
+                    
+                    <h2>La Fórmula</h2>
+                    <p>1. Gana bien. 2. Ahorra agresivamente. 3. Invierte inteligentemente. 4. Sé paciente.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>La libertad financiera es alcanzable para cualquiera que tenga disciplina. No es magia, es matemática.</p>
+                `
+            },
+            8: {
+                title: "Emprendimiento Digital: Crea tu Primer Negocio Online",
+                content: `
+                    <h1>${articles[8]?.title}</h1>
+                    <p>Un negocio digital puede iniciarse con $0 y generar ingresos en semanas.</p>
+                    
+                    <h2>Ideas de Negocios Digitales Que Funcionan</h2>
+                    <p><strong>Servicios Freelance:</strong> Escritura, diseño, programación, traducción. Comienza en Fiverr o Upwork.</p>
+                    <p><strong>Contenido:</strong> Blog, YouTube, Podcast. Monetiza con AdSense, patrocinios, afiliados.</p>
+                    <p><strong>Productos Digitales:</strong> Cursos, ebooks, plantillas. Crea una vez, vende infinitas veces.</p>
+                    <p><strong>E-commerce:</strong> Vende productos físicos sin tener inventario (dropshipping).</p>
+                    
+                    <h2>Paso a Paso para Comenzar</h2>
+                    <p>1. Elige una idea. 2. Valida que hay mercado (busca en Google). 3. Crea un MVP (versión simple). 4. Vende a primeros clientes. 5. Mejora según feedback.</p>
+                    
+                    <h2>Primer Ingreso</h2>
+                    <p>Es posible hacer tu primer dinero en 2-4 semanas si eliges servicios freelance. Productos digitales toman 2-3 meses.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>El mejor momento para empezar fue ayer. El segundo mejor momento es hoy.</p>
+                `
+            },
+            9: {
+                title: "Bitcoin y Criptomonedas: Guía para Principiantes",
+                content: `
+                    <h1>${articles[9]?.title}</h1>
+                    <p>Las criptomonedas son dinero digital. Aprender cómo funcionan puede generar oportunidades.</p>
+                    
+                    <h2>¿Qué es Bitcoin?</h2>
+                    <p>Bitcoin es dinero que funciona sin bancos. Es descentralizado, seguro y casi imposible de falsificar.</p>
+                    <p>Fue creado en 2009. Ha generado más millonarios en la última década que casi cualquier otra inversión.</p>
+                    
+                    <h2>¿Cómo Invertir?</h2>
+                    <p>1. Abre cuenta en Coinbase o Kraken. 2. Deposita dinero. 3. Compra Bitcoin o Ethereum. 4. Mantén a largo plazo.</p>
+                    
+                    <h2>Riesgos</h2>
+                    <p>Las criptomonedas son volátiles. Pueden subir 50% o bajar 50% en semanas. Solo invierte dinero que puedas perder.</p>
+                    
+                    <h2>Oportunidades</h2>
+                    <p><strong>Holding:</strong> Compra Bitcoin ahora, vende en 5-10 años.</p>
+                    <p><strong>Staking:</strong> Algunos proyectos pagan intereses por mantener criptomonedas.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Las criptomonedas son el futuro del dinero. Una pequeña inversión hoy puede ser significativa en 10 años.</p>
+                `
+            },
+            10: {
+                title: "10 Apps para Gestionar Dinero y Ahorrar Automáticamente",
+                content: `
+                    <h1>${articles[10]?.title}</h1>
+                    <p>La tecnología puede ayudarte a ahorrar sin esfuerzo. Aquí están las mejores apps.</p>
+                    
+                    <h2>Apps de Ahorro</h2>
+                    <p><strong>Acorns:</strong> Redondea tus compras y ahorra la diferencia automáticamente.</p>
+                    <p><strong>Mint:</strong> Controla gastos y categoriza automáticamente.</p>
+                    <p><strong>YNAB:</strong> La app de presupuesto más popular. Funciona muy bien.</p>
+                    
+                    <h2>Apps de Inversión</h2>
+                    <p><strong>Robinhood:</strong> Invertir en acciones sin comisiones desde tu teléfono.</p>
+                    <p><strong>Fidelity:</strong> La más confiable y completa.</p>
+                    <p><strong>M1 Finance:</strong> Crea carteras automáticas balanceadas.</p>
+                    
+                    <h2>Apps de Cripto</h2>
+                    <p><strong>Coinbase:</strong> La más segura y fácil para principiantes.</p>
+                    <p><strong>Kraken:</strong> Para usuarios más avanzados.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Usa tecnología a tu favor. Automatiza ahorros e inversiones. Deja que el dinero trabaje mientras duermes.</p>
+                `
+            },
+            11: {
+                title: "Ahorro Automático: Ahorra Sin Esfuerzo Cada Mes",
+                content: `
+                    <h1>${articles[11]?.title}</h1>
+                    <p>El secreto de los ricos es no tener que pensar en ahorrar. Lo hacen automáticamente.</p>
+                    
+                    <h2>La Regla de Automatizar</h2>
+                    <p>El dinero que no ves, no lo extrañas. Configura una transferencia automática el día que te pagan.</p>
+                    
+                    <h2>Paso a Paso</h2>
+                    <p>1. Abre una cuenta separada (solo para ahorros).</p>
+                    <p>2. Configura transferencia automática: 10% de tu sueldo, cada 1° de mes.</p>
+                    <p>3. No toques ese dinero. Déjalo crecer.</p>
+                    
+                    <h2>Matemática del Ahorro Automático</h2>
+                    <p><strong>$100/mes durante 10 años = $12,000</strong> (sin intereses)</p>
+                    <p><strong>$100/mes durante 10 años en cuenta de 4% = $14,700</strong></p>
+                    <p><strong>$100/mes durante 10 años en acciones con 10% retorno = $19,500</strong></p>
+                    
+                    <h2>Aumenta Gradualmente</h2>
+                    <p>Cada año que subes de sueldo, aumenta tu ahorro automático. En 10 años, estarás ahorrando 2-3x más.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>La consistencia vence a la inteligencia. Pequeños pasos automáticos generan grandes resultados.</p>
+                `
+            },
+            12: {
+                title: "Ideas de Negocio Rentables con Poco Capital",
+                content: `
+                    <h1>${articles[12]?.title}</h1>
+                    <p>No necesitas mucho dinero para comenzar un negocio rentable. Aquí están 20 ideas probadas.</p>
+                    
+                    <h2>Negocios de Bajo Capital (Menos de $500)</h2>
+                    <p><strong>Servicios Freelance:</strong> Escritura, diseño, programación. Capital: $0. Retorno: Inmediato.</p>
+                    <p><strong>Social Media Management:</strong> Gestiona redes de pequeños negocios. Capital: $0. Retorno: 2-4 semanas.</p>
+                    <p><strong>Consultoría:</strong> Vende tu expertise. Capital: $0. Retorno: Inmediato.</p>
+                    <p><strong>Venta Online:</strong> Dropshipping sin inventario. Capital: $200-500. Retorno: 2-4 semanas.</p>
+                    <p><strong>Cursos Online:</strong> Vende tus conocimientos. Capital: $0-100. Retorno: 2-3 meses.</p>
+                    
+                    <h2>Negocios de Capital Medio ($500-$2,000)</h2>
+                    <p><strong>Tienda Física:</strong> Pequeño local con productos. Capital: $1,000-2,000. Retorno: 3-6 meses.</p>
+                    <p><strong>Cuidado de Mascotas:</strong> Paseo de perros, guardería. Capital: $500-1,000. Retorno: Inmediato.</p>
+                    <p><strong>Tutoría Privada:</strong> En línea o presencial. Capital: $0-500. Retorno: 2-4 semanas.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>No necesitas ser millonario para crear un negocio. Necesitas una idea, disciplina y acción.</p>
+                `
+            },
+            13: {
+                title: "Los 10 Mejores Libros sobre Dinero e Inversión",
+                content: `
+                    <h1>${articles[13]?.title}</h1>
+                    <p>Estos libros han generado millonarios. Si quieres ser rico, debes leerlos.</p>
+                    
+                    <h2>Los Imprescindibles</h2>
+                    <p><strong>1. "The Richest Man in Babylon" - George Clason</strong> Las lecciones de riqueza más antiguas. Simple y profundo.</p>
+                    <p><strong>2. "The Intelligent Investor" - Benjamin Graham</strong> La biblia de la inversión. Warren Buffett lo recomienda.</p>
+                    <p><strong>3. "Rich Dad, Poor Dad" - Robert Kiyosaki</strong> Cambia tu mentalidad sobre dinero. Leerrlo es obligatorio.</p>
+                    <p><strong>4. "The 4-Hour Workweek" - Tim Ferriss</strong> Automatización y libertad. Para emprendedores.</p>
+                    <p><strong>5. "Your Money or Your Life" - Vicki Robin</strong> Filosofía del dinero. Cambia tu relación con él.</p>
+                    
+                    <h2>Intermedios</h2>
+                    <p><strong>6. "A Random Walk Down Wall Street" - Burton Malkiel</strong> Por qué la bolsa es predecible a largo plazo.</p>
+                    <p><strong>7. "The Bogleheads' Guide to Investing" - Taylor Larson</strong> Inversión simple y probada.</p>
+                    
+                    <h2>Avanzados</h2>
+                    <p><strong>8. "Security Analysis" - Graham & Dodd</strong> Para analizar acciones profesionalmente.</p>
+                    <p><strong>9. "Common Sense on Mutual Funds" - John Bogle</strong> Fondos indexados explicados.</p>
+                    <p><strong>10. "The Little Book of Common Sense Investing" - John Bogle</strong> Todo lo que necesitas saber en 200 páginas.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Leer estos libros acelerará tu educación financiera en años. Invierte 10 horas de lectura, gana millones en ingresos futuros.</p>
+                `
+            },
+            14: {
+                title: "Seguros Inteligentes: Protege tu Patrimonio",
+                content: `
+                    <h1>${articles[14]?.title}</h1>
+                    <p>Muchas personas gastan dinero en seguros que no necesitan. Aquí te digo cuáles SÍ necesitas.</p>
+                    
+                    <h2>Seguros Que NECESITAS</h2>
+                    <p><strong>Seguro de Salud:</strong> No negociable. Protege contra gastos catastróficos.</p>
+                    <p><strong>Seguro de Auto:</strong> Obligatorio por ley. Cubre responsabilidad civil.</p>
+                    <p><strong>Seguro de Hogar:</strong> Si rentas o tienes hipoteca, necesitas cobertura.</p>
+                    <p><strong>Seguro de Vida:</strong> Si tienes dependientes. Reemplaza ingresos si algo te pasa.</p>
+                    
+                    <h2>Seguros Que QUIZÁ Necesites</h2>
+                    <p><strong>Seguros de Invalidez:</strong> Si tu ingreso es tu único bien, protégelo.</p>
+                    <p><strong>Paraguas de Responsabilidad:</strong> Si tienes activos valiosos.</p>
+                    
+                    <h2>Seguros Que Probablemente NO Necesites</h2>
+                    <p><strong>Seguros de Vida Universal:</strong> Caros y poco transparentes.</p>
+                    <p><strong>Garantías Extendidas:</strong> Las cosas casi nunca se rompen así.</p>
+                    <p><strong>Seguros de Protección de Crédito:</strong> Innecesarios si tienes fondo de emergencia.</p>
+                    
+                    <h2>Cómo Calcular Cuánta Cobertura</h2>
+                    <p><strong>Seguro de Vida:</strong> 8-10x tu ingreso anual.</p>
+                    <p><strong>Deducibles:</strong> Elige altos. Ahorras mucho y cubre situaciones catastróficas.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Los seguros son protección, no inversión. Obtén lo que necesitas, no lo que los vendedores quieren vender.</p>
+                `
+            },
+            15: {
+                title: "Cartera de Inversión Equilibrada: Tu Modelo de 2024",
+                content: `
+                    <h1>${articles[15]?.title}</h1>
+                    <p>Una cartera bien diversificada es tu mejor amiga. Aquí está cómo construir la tuya.</p>
+                    
+                    <h2>La Regla del 80/20</h2>
+                    <p>80% en fondos indexados, 20% en apuestas personales. Esto genera retornos consistentes con poco riesgo.</p>
+                    
+                    <h2>Modelo Según Edad</h2>
+                    <p><strong>20-30 años:</strong> 90% acciones, 10% bonos. Eres joven, puedes asumir riesgo.</p>
+                    <p><strong>30-40 años:</strong> 80% acciones, 20% bonos. Tiempo de volverse más conservador.</p>
+                    <p><strong>40-50 años:</strong> 70% acciones, 30% bonos. Protege ganancias.</p>
+                    <p><strong>50-60 años:</strong> 60% acciones, 40% bonos. Prepárate para retiro.</p>
+                    <p><strong>60+:</strong> 50% acciones, 50% bonos/efectivo. Preserva capital.</p>
+                    
+                    <h2>Cartera Concreta Para 2024</h2>
+                    <p><strong>50% - Fondos Indexados Amplios (VTI, VOO)</strong> Diversificación máxima.</p>
+                    <p><strong>20% - Fondos Internacionales (VXUS, EFA)</strong> Exposición global.</p>
+                    <p><strong>15% - Bonos (BND, AGG)</strong> Estabilidad.</p>
+                    <p><strong>10% - REITs (VNQ)</strong> Bienes raíces.</p>
+                    <p><strong>5% - Cripto o Apuestas Personales</strong> Tu oportunidad.</p>
+                    
+                    <h2>Rebalanceo Anual</h2>
+                    <p>Una vez al año, reajusta tu cartera a los porcentajes originales. Vende lo que subió, compra lo que bajó.</p>
+                    
+                    <h2>Retornos Esperados</h2>
+                    <p>Con esta cartera, espera 7-10% de retorno anual a largo plazo. Sin estrés.</p>
+                    
+                    <h2>Conclusión</h2>
+                    <p>Una cartera diversificada es el camino a la libertad financiera. Crea la tuya hoy.</p>
+                `
+            }
+        };
+
+        function openArticle(id) {
+            const modal = document.getElementById('articleModal');
+            const content = document.getElementById('articleContent');
+            const article = articles[id];
+            
+            content.innerHTML = article.content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticle() {
+            const modal = document.getElementById('articleModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('articleModal');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
